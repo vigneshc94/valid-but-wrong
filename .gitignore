@@ -1,0 +1,7 @@
+# never publish secrets or private data
+.orkey
+*.key
+.env
+__pycache__/
+*.pyc
+*.log
