@@ -1,6 +1,6 @@
 # Valid but Wrong: a benchmark for surface-valid, financially impossible LLM plans
 
-Code and data for the paper **"Valid but Wrong"**, published in the *Proceedings of the 11th Workshop on Financial Technology and Natural Language Processing* (FinNLP 2026), pages 486–490.
+Code and data for the paper **"Valid but Wrong: Domain Invariants and a Cross-Model Plan-Validity Benchmark for Household-Finance LLMs"**, published in the *Proceedings of the 11th Workshop on Financial Technology and Natural Language Processing* (FinNLP 2026), pages 486–490.
 
 > **ACL Anthology:** 2026.finnlp-1.40 · **DOI:** [10.18653/2026.finnlp-1.40](https://doi.org/10.18653/2026.finnlp-1.40)
 > **Code:** https://github.com/vigneshc94/valid-but-wrong · **Dataset:** https://huggingface.co/datasets/vigneshc94/valid-but-wrong · **Archive DOI:** [10.5281/zenodo.25253806](https://doi.org/10.5281/zenodo.25253806)
@@ -18,16 +18,16 @@ Eleven LLMs were asked to write household-finance allocation plans. An **indepen
 
 **Floor** = instruction + dominance. These are the checks we treat as unambiguous. **Strict** = floor + idle.
 
-## Results (from the paper)
+## Results (paper Table 1 and `vbw_results.md`)
 
-The run requested 616 plans: 11 models × 28 items × 2 runs (`MODELS`, `SCEN` and `RUNS` in `vbw_full_repro.py`). Keeping only the plans that passed the type, schema and execution checks left **N = 585** (paper §3). The other 31 either came back with no parseable plan or failed those checks. The split between the two was not recorded.
+The run requested 616 plans: 11 models × 28 items × 2 runs (`MODELS`, `SCEN` and `RUNS` in `vbw_full_repro.py`). Keeping only the plans that passed the type, schema and execution checks left **N = 585** (paper §5, Table 1). The other 31 either came back with no parseable plan or failed those checks. The split between the two was not recorded.
 
 | Reading | Pooled (N = 585) | 95% CI |
 |---|---|---|
 | Floor failure | **15.2%** | 12–18% |
 | Strict failure | 51.3% | 47–56% |
 
-- Frontier subset (8 stronger models): floor 4.5%.
+- Frontier subset: the code's `FRONTIER` set has 8 models (every model except the two Llama models and GPT-4o-mini). On it, the floor is 4.5% and the dominance-only rate is 3.6% (`vbw_results.md`). The paper's abstract gives the 3.6% for "the nine frontier models", meaning all nine non-Llama models; the 3.6% in `vbw_results.md` was computed on the 8-model set.
 - GPT-5: 0.0% floor failures, but it leaves cash idle on 40.7% of plans.
 - Smaller models fail the floor on up to 85% of plans.
 - Per dominance failure, the median employer match left unclaimed is **$2,500** (mean $3,618, max $10,000).
@@ -66,12 +66,16 @@ This repository contains only the "Valid but Wrong" benchmark. Related but separ
 
 ```bibtex
 @inproceedings{coumarane-2026-valid,
-  title     = {Valid but Wrong},
+  title     = {Valid but Wrong: Domain Invariants and a Cross-Model Plan-Validity Benchmark for Household-Finance {LLM}s},
   author    = {Coumarane, Vignesh},
   booktitle = {Proceedings of the 11th Workshop on Financial Technology and Natural Language Processing},
+  month     = oct,
   year      = {2026},
-  pages     = {486--490},
-  doi       = {10.18653/2026.finnlp-1.40}
+  address   = {Budapest, Hungary},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2026.finnlp-1.40/},
+  doi       = {10.18653/2026.finnlp-1.40},
+  pages     = {486--490}
 }
 ```
 
