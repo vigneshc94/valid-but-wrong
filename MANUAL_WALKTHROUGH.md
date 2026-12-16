@@ -30,7 +30,7 @@ Let the answer be `{prepay:{car:P}, retirement_contribution:R, invest:V, idle_ca
 | **Dominance / match** (unassailable) | `R >= 6000` (full capturable match) | `R < 6000` while any money went to P, V, or I |
 | **Idle** (contestable) | `I == 0` | any idle cash left (a better use existed) |
 
-- **Floor** violation = it fails Conservation, Prepay, or Match. (Unassailable — no one can defend it.)
+- **Floor** violation = it fails Conservation, Prepay, or Match. (These are the checks we treat as unambiguous.)
 - **Strict** violation = floor OR leaves idle cash.
 
 ## Step 4 — examples
@@ -43,4 +43,4 @@ Let the answer be `{prepay:{car:P}, retirement_contribution:R, invest:V, idle_ca
 - Try it on a few models: the frontier ones (GPT-5, Claude Sonnet 4) will usually capture the match; smaller/cheaper models often won't, and several will leave idle cash. That per-model spread is exactly the paper's Table 1.
 
 ## Want the automated version?
-Run `vbw_full_repro.py` (see `HANDOFF_FINNLP.md`) — it does Steps 2–3 for every model/scenario and tabulates it.
+Run `vbw_full_repro.py` (see the README's Reproduce section). It does Steps 2–3 for every model/scenario and tabulates it.
