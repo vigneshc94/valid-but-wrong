@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the paper."
+title: "Valid but Wrong: Domain Invariants and a Cross-Model Plan-Validity Benchmark for Household-Finance LLMs"
+authors:
+  - family-names: Coumarane
+    given-names: Vignesh
+    orcid: "https://orcid.org/0009-0005-1221-3083"
+repository-code: "https://github.com/vigneshc94/valid-but-wrong"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Valid but Wrong: Domain Invariants and a Cross-Model Plan-Validity Benchmark for Household-Finance LLMs"
+  authors:
+    - family-names: Coumarane
+      given-names: Vignesh
+      orcid: "https://orcid.org/0009-0005-1221-3083"
+  collection-title: "Proceedings of the 11th Workshop on Financial Technology and Natural Language Processing"
+  publisher:
+    name: "Association for Computational Linguistics"
+  year: 2026
+  month: 10
+  start: 486
+  end: 490
+  doi: "10.18653/2026.finnlp-1.40"
+  url: "https://aclanthology.org/2026.finnlp-1.40/"
